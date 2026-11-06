@@ -1,8 +1,10 @@
 ---@using data
 ---@using Reskins.SpriteUtils
 
+---@namespace PrismaticBelts.Prototypes
+
 ---The earliest version of Artisanal Reskins: Framework to which the belts are adapted.
-local MINIMUM_FRAMEWORK_VERSION = "2.0.0"
+local MINIMUM_FRAMEWORK_VERSION = "0.2.0"
 
 -- Artisanal Reskins: Framework and Artisanal Reskins: Library may be loaded together. The belts are adapted to the
 -- framework when its version is supported, and to the library otherwise.

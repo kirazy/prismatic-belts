@@ -1,6 +1,7 @@
 ---@using Reskins.SpriteUtils
 
 local api = require("prototypes.api")
+local artisanal_reskins = require("prototypes.artisanal-reskins")
 local sprite_utils = { icons = require("__reskins-sprite-utils__.icons") }
 
 if not mods["boblogistics"] then
@@ -22,16 +23,15 @@ local transport_belts = {
 	},
 }
 
-local is_reskin_adaptation_needed = mods["reskins-library"]
-	and not (reskins.bobs and (reskins.bobs.triggers.logistics.entities == false))
+local is_reskin_adaptation_needed = artisanal_reskins.is_adaptation_needed
 if is_reskin_adaptation_needed then
 	transport_belts["bob-basic-transport-belt"].tier = 0
 	transport_belts["turbo-transport-belt"].tier = 4
 	transport_belts["bob-ultimate-transport-belt"].tier = 5
 
-	transport_belts["bob-basic-transport-belt"].mask_tint = reskins.lib.tiers.get_belt_tint(0)
-	transport_belts["turbo-transport-belt"].mask_tint = reskins.lib.tiers.get_belt_tint(4)
-	transport_belts["bob-ultimate-transport-belt"].mask_tint = reskins.lib.tiers.get_belt_tint(5)
+	transport_belts["bob-basic-transport-belt"].mask_tint = artisanal_reskins.get_belt_tint(0)
+	transport_belts["turbo-transport-belt"].mask_tint = artisanal_reskins.get_belt_tint(4)
+	transport_belts["bob-ultimate-transport-belt"].mask_tint = artisanal_reskins.get_belt_tint(5)
 end
 
 -- Setup all the entities to use the updated belt animation sets
@@ -52,12 +52,9 @@ for name, options in pairs(transport_belts) do
 		icon_data = icon_data,
 	}
 
-	if
-		is_reskin_adaptation_needed
-		and reskins.lib.settings.get_value("reskins-bobs-do-belt-entity-tier-labeling") ~= false
-	then
-		assignable_belt_icon.icon_data = reskins.lib.tiers.add_tier_labels_to_icons(options.tier, icon_data)
-		assignable_belt_icon.pictures = reskins.lib.sprites.create_sprite_from_icons(icon_data, 1.0)
+	if is_reskin_adaptation_needed then
+		assignable_belt_icon =
+			artisanal_reskins.get_icon_assignment_with_tier_label(entity.name, entity.type, icon_data, options.tier)
 	end
 
 	sprite_utils.icons.apply_icon_assignment(assignable_belt_icon)

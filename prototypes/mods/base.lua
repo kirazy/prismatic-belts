@@ -1,6 +1,7 @@
 ---@using Reskins.SpriteUtils
 
 local api = require("prototypes.api")
+local artisanal_reskins = require("prototypes.artisanal-reskins")
 local sprite_utils = { icons = require("__reskins-sprite-utils__.icons") }
 
 -- Periodic Madness re-sequences the belts.
@@ -26,18 +27,17 @@ local transport_belts = {
 	},
 }
 
-local is_reskin_adaptation_needed = mods["reskins-library"]
-	and not (reskins.bobs and (reskins.bobs.triggers.logistics.entities == false))
+local is_reskin_adaptation_needed = artisanal_reskins.is_adaptation_needed
 
 if is_reskin_adaptation_needed then
 	transport_belts["transport-belt"].tier = 1
 	transport_belts["fast-transport-belt"].tier = 2
 	transport_belts["express-transport-belt"].tier = 3
 
-	if reskins.lib.settings.get_value("reskins-lib-customize-tier-colors") then
-		transport_belts["transport-belt"].mask_tint = reskins.lib.tiers.get_belt_tint(1)
-		transport_belts["fast-transport-belt"].mask_tint = reskins.lib.tiers.get_belt_tint(2)
-		transport_belts["express-transport-belt"].mask_tint = reskins.lib.tiers.get_belt_tint(3)
+	if artisanal_reskins.are_tier_colors_customized() then
+		transport_belts["transport-belt"].mask_tint = artisanal_reskins.get_belt_tint(1)
+		transport_belts["fast-transport-belt"].mask_tint = artisanal_reskins.get_belt_tint(2)
+		transport_belts["express-transport-belt"].mask_tint = artisanal_reskins.get_belt_tint(3)
 	end
 end
 
@@ -61,12 +61,9 @@ for name, options in pairs(transport_belts) do
 		icon_data = icon_data,
 	}
 
-	if
-		is_reskin_adaptation_needed
-		and reskins.lib.settings.get_value("reskins-bobs-do-belt-entity-tier-labeling") ~= false
-	then
-		icon_assignment.icon_data = reskins.lib.tiers.add_tier_labels_to_icons(options.tier, icon_data)
-		icon_assignment.pictures = reskins.lib.sprites.create_sprite_from_icons(icon_data, 1.0)
+	if is_reskin_adaptation_needed then
+		icon_assignment =
+			artisanal_reskins.get_icon_assignment_with_tier_label(entity.name, entity.type, icon_data, options.tier)
 	end
 
 	sprite_utils.icons.apply_icon_assignment(icon_assignment)

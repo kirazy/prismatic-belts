@@ -46,17 +46,10 @@ function M.are_tier_colors_customized()
 end
 
 ---Gets the color for the belts of the given `tier`.
----
----With Artisanal Reskins: Framework, the belts of tier 0 use the basic belt color of Artisanal Reskins: Bob's Mods when
----that mod colors the basic belts separately.
 ---@param tier integer The tier of the belts, between 0 and 6.
 ---@return data.Color
 function M.get_belt_tint(tier)
 	if _framework then
-		if tier == 0 and _framework.settings.get_value("reskins-bobs-do-basic-belts-separately") == true then
-			return _framework.settings.get_value("reskins-bobs-basic-belts-color") --[[@as data.Color]]
-		end
-
 		return _framework.tiers.get_tint(tier)
 	end
 

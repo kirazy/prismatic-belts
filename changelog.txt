@@ -3,9 +3,9 @@ Version: 3.1.4
 Date: ????
   Changes:
     - Updated for changes to Artisanal Reskins: Sprite Utils
-    - The tiers, tier colors, and tier labels of the belts now follow Artisanal Reskins: Framework 0.2.0 or later when it is loaded, in place of Artisanal Reskins: Library
+    - Belt tiers, tier colors, and tier labels now follow Artisanal Reskins: Framework 0.2.0 or later when it is loaded, instead of Artisanal Reskins: Library
   Bugfixes:
-    - Fixed that the icons of the AAI loaders for the belts of Bob's Logistics and Omnienergy had no colored belt
+    - Fixed that the AAI loader icons for Bob's Logistics and Omnienergy belts had no colored belt
 ---------------------------------------------------------------------------------------------------
 Version: 3.1.3
 Date: 2026-07-20

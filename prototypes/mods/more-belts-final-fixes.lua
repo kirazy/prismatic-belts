@@ -21,7 +21,7 @@ local function get_lane_splitter_icon(splitter_entity, belt_entity)
 	return sprite_utils.icons.compose_icons(
 		"default",
 		splitter_icon,
-		sprite_utils.icons.transform_icon(belt_icon, 0.5, { 8, -8 })
+		sprite_utils.icons.transform_icons(belt_icon, { scale = 0.5, shift = { 8, -8 } })
 	)
 end
 

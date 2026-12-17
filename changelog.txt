@@ -3,7 +3,8 @@ Version: 3.1.6
 Date: ????
   Features:
     - Added support for Lignumis, Planetaris: Arig and Iridescent Industry
-  Changes:
+  Bugfixes:
+    - Fixed startup crash when played with More Belts due to a wrong Artisanal Reskins: Sprite Utils function call
 ---------------------------------------------------------------------------------------------------
 Version: 3.1.5
 Date: 2026-11-28

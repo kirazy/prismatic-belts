@@ -4,13 +4,12 @@ if not mods["rapid-belts-t4"] then
 	return
 end
 
+-- Rapid Belts adds the turbo transport belt of Space Age, unlocked by its own logistics technology.
 ---@type PrismaticBelts.TransportBeltInputsMapping
 local transport_belt_inputs_map = {
-	["rapid-transport-belt"] = {
-		logistics_technology = { name = "logistics-4" },
-		belt_animation_set = {
-			mask_tint = util.color("#D1E595FF"),
-		},
+	["turbo-transport-belt"] = {
+		preset = api.defines.belt_presets.turbo,
+		logistics_technology_name = "logistics-4",
 	},
 }
 

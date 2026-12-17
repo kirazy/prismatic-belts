@@ -6,6 +6,7 @@ Date: ????
   Bugfixes:
     - Fixed startup crash when played with More Belts due to a wrong Artisanal Reskins: Sprite Utils function call
     - Fixed that the Rapid Belts turbo belt and its technology were not updated
+    - Fixed startup crash when played with More Belts and a mod that removes the base transport belt, splitter or lane splitter
     - [space-age] Fixed that the 5Dim's Transport tier 1 splitter and 1x1 loader were not colored, and that its technologies were updated for the wrong tiers
     - [space-age] Fixed that the Bob's Logistics turbo belt remnants were not updated
 ---------------------------------------------------------------------------------------------------

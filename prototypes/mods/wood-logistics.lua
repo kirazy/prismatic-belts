@@ -1,6 +1,6 @@
 local api = require("prototypes.api")
 
-if not mods["wood-logistics"] then
+if not (mods["wood-logistics"] or mods["lignumis"]) then
 	return
 end
 

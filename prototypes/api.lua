@@ -547,6 +547,9 @@ local function create_or_update_remnants_core(transport_belt_name, animation)
 		remnants.icon = data.raw["transport-belt"][transport_belt_name].icon
 		remnants.icon_size = data.raw["transport-belt"][transport_belt_name].icon_size
 		remnants.animation = animation
+
+		-- A mod can point the belt at shared remnants, such as small-remnants, while its own remnants exist.
+		data.raw["transport-belt"][transport_belt_name].corpse = remnants.name
 	end
 end
 
